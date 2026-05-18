@@ -11,7 +11,7 @@ export default merge(common, {
     assetModuleFilename: "assets/[hash][ext][query]",
   },
 
-  devtool: "source-map",
+  devtool: false,
 
   optimization: {
     minimize: true,
