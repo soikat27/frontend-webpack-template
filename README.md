@@ -1,8 +1,8 @@
 # Frontend Webpack Template
 
-A clean starter template for small frontend projects that use **npm** and **Webpack**. It gives you a ready-to-run dev server, production builds, HTML generation, CSS loading, basic asset handling, and a minimal `src/` structure.
+A clean starter template for small frontend projects that use **npm** and **Webpack**. It gives you a ready-to-run dev server, production builds, HTML generation, CSS loading, basic asset handling, ESLint and Prettier setup, and a minimal `src/` structure.
 
-This template is intentionally lightweight: no framework, test runner, TypeScript, Sass, or formatting setup by default. Add those pieces only when a project actually needs them.
+This template is intentionally lightweight: no framework, test runner, TypeScript, or Sass by default. Add those pieces only when a project actually needs them.
 
 ## Included
 
@@ -12,6 +12,8 @@ This template is intentionally lightweight: no framework, test runner, TypeScrip
 - CSS loading with `normalize.css` and a starter `style.css`
 - Basic image asset handling
 - Optional GitHub Pages deployment through `gh-pages`
+- ESLint with recommended JavaScript rules
+- Prettier for consistent code formatting
 
 ## Project Structure
 
@@ -26,6 +28,8 @@ frontend-webpack-template/
 ├── webpack.common.js
 ├── webpack.dev.js
 ├── webpack.prod.js
+├── eslint.config.js
+├── .prettierignore
 ├── package.json
 └── README.md
 ```
@@ -64,6 +68,26 @@ npm run build
 - `npm run dev` starts the local development server.
 - `npm run build` creates a production build in `dist/`.
 - `npm run deploy` builds the project and publishes `dist/` to GitHub Pages.
+- `npm run lint` checks JavaScript files with ESLint.
+- `npm run lint:fix` runs ESLint and auto-fixes issues where possible.
+- `npm run format` formats project files with Prettier.
+- `npm run format:check` checks formatting without changing files.
+
+## Linting and Formatting
+
+This template uses **ESLint** for linting and **Prettier** for formatting. Configuration lives in the project so every clone uses the same rules:
+
+- `eslint.config.js` — ESLint rules and ignored paths
+- `.prettierignore` — files Prettier should skip (for example `dist/` and `node_modules/`)
+
+Run checks from the terminal:
+
+```bash
+npm run lint
+npm run format
+```
+
+For editor support, install the ESLint and Prettier extensions in VS Code or Cursor. The extensions should detect the packages and config files in this repo. Use the project setup as the source of truth rather than relying only on global editor settings.
 
 ## Webpack Configs
 
