@@ -1,8 +1,8 @@
 # Frontend Webpack Template
 
-A clean starter template for small frontend projects that use **npm** and **Webpack**. It gives you a ready-to-run dev server, production builds, HTML generation, CSS loading, basic asset handling, ESLint and Prettier setup, and a minimal `src/` structure.
+A clean starter template for small frontend projects that use **npm** and **Webpack**. It gives you a ready-to-run dev server, production builds, HTML generation, CSS loading, basic asset handling, ESLint and Prettier setup, Jest testing with Babel, and a minimal `src/` structure.
 
-This template is intentionally lightweight: no framework, test runner, TypeScript, or Sass by default. Add those pieces only when a project actually needs them.
+This template is intentionally lightweight: no framework, TypeScript, or Sass by default. Add those pieces only when a project actually needs them.
 
 ## Included
 
@@ -14,6 +14,7 @@ This template is intentionally lightweight: no framework, test runner, TypeScrip
 - Optional GitHub Pages deployment through `gh-pages`
 - ESLint with recommended JavaScript rules
 - Prettier for consistent code formatting
+- Jest with Babel for running tests that use ES module syntax
 
 ## Project Structure
 
@@ -22,9 +23,12 @@ frontend-webpack-template/
 ├── src/
 │   ├── index.js
 │   ├── template.html
+│   ├── modules/          # reusable app logic (import from here)
+│   ├── tests/            # Jest test files (*.test.js)
 │   └── styles/
 │       ├── normalize.css
 │       └── style.css
+├── babel.config.js
 ├── webpack.common.js
 ├── webpack.dev.js
 ├── webpack.prod.js
@@ -63,11 +67,18 @@ Build for production:
 npm run build
 ```
 
+Run tests:
+
+```bash
+npm test
+```
+
 ## Available Scripts
 
 - `npm run dev` starts the local development server.
 - `npm run build` creates a production build in `dist/`.
 - `npm run deploy` builds the project and publishes `dist/` to GitHub Pages.
+- `npm test` runs Jest tests in `src/tests/`.
 - `npm run lint` checks JavaScript files with ESLint.
 - `npm run lint:fix` runs ESLint and auto-fixes issues where possible.
 - `npm run format` formats project files with Prettier.
@@ -88,6 +99,22 @@ npm run format
 ```
 
 For editor support, install the ESLint and Prettier extensions in VS Code or Cursor. The extensions should detect the packages and config files in this repo. Use the project setup as the source of truth rather than relying only on global editor settings.
+
+## Testing
+
+This template uses **Jest** with **Babel** so you can write tests using `import`/`export` syntax even though Jest runs in Node. Configuration:
+
+- `babel.config.js` — transpiles ES modules for Jest in memory (does not change your source files)
+- `src/tests/` — put test files here (for example `something.test.js`)
+- `src/modules/` — put reusable logic here and import it from both app code and tests
+
+Every test file should import Jest globals explicitly so ESLint stays happy:
+
+```js
+import { test, expect } from "@jest/globals";
+```
+
+See `src/tests/demo.test.js` for a working example. Copy that import line when you add new tests.
 
 ## Webpack Configs
 
@@ -111,6 +138,8 @@ After creating a new project from this template:
 
 - Update the document title in `src/template.html`
 - Add your app logic to `src/index.js`
+- Put reusable functions and classes in `src/modules/`
+- Add tests in `src/tests/` (use `demo.test.js` as a starting point)
 - Add project styles in `src/styles/style.css`
 - Update package metadata in `package.json`
 - Remove scripts or dependencies you do not need
